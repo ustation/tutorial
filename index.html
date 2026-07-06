@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sales Puzzle — Every piece of your sales process, fitted together</title>
+<meta name="description" content="Sales Puzzle brings pipeline, prospecting, proposals and reporting into one workspace so your team spends less time switching tools and more time selling." />
+<style>
+  :root{
+    --ink:#1B2420;
+    --ink-dim:#5B6660;
+    --paper:#F1EFE4;
+    --paper-raised:#E7E2D2;
+    --paper-line:#D8D2BC;
+    --accent:#1F6F63;
+    --accent-ink:#F1EFE4;
+    --accent-2:#C97A2E;
+    --shadow: 0 24px 48px -28px rgba(27,36,32,.35);
+    --maxw:1160px;
+    --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", "Roboto Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ink:#EDEAE0;
+      --ink-dim:#9CA79E;
+      --paper:#12201B;
+      --paper-raised:#1B2C25;
+      --paper-line:#2C3E34;
+      --accent:#5FCDAF;
+      --accent-ink:#0E1815;
+      --accent-2:#E8A45C;
+      --shadow: 0 24px 48px -28px rgba(0,0,0,.6);
+    }
+  }
+  :root[data-theme="dark"]{
+    --ink:#EDEAE0; --ink-dim:#9CA79E; --paper:#12201B; --paper-raised:#1B2C25;
+    --paper-line:#2C3E34; --accent:#5FCDAF; --accent-ink:#0E1815; --accent-2:#E8A45C;
+    --shadow: 0 24px 48px -28px rgba(0,0,0,.6);
+  }
+  :root[data-theme="light"]{
+    --ink:#1B2420; --ink-dim:#5B6660; --paper:#F1EFE4; --paper-raised:#E7E2D2;
+    --paper-line:#D8D2BC; --accent:#1F6F63; --accent-ink:#F1EFE4; --accent-2:#C97A2E;
+    --shadow: 0 24px 48px -28px rgba(27,36,32,.35);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased;transition:background .2s ease, color .2s ease}
+  img,svg{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  ul{list-style:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  h1,h2,h3{font-family:var(--serif);text-wrap:balance;letter-spacing:-.01em}
+  ::selection{background:var(--accent);color:var(--accent-ink)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+  .mono-label{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase}
+
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 26px;border-radius:3px;font-family:var(--mono);font-weight:600;font-size:13.5px;letter-spacing:.03em;text-transform:uppercase;border:1.5px solid transparent;cursor:pointer;transition:transform .15s ease, box-shadow .15s ease, background .15s ease, border-color .15s ease, opacity .15s ease}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--accent);color:var(--accent-ink)}
+  .btn-primary:hover{box-shadow:0 10px 26px -10px var(--accent)}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--paper-line)}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+  .btn-on-dark{background:var(--accent);color:var(--accent-ink)}
+
+  /* Logo */
+  .logo{display:inline-flex;align-items:center;gap:11px;font-family:var(--serif);font-weight:700;font-size:20px;letter-spacing:-.01em;color:var(--ink)}
+  .logo-mark{width:30px;height:30px;flex:none}
+  .logo em{font-style:normal;color:var(--ink-dim)}
+
+  /* Header */
+  header.site{position:sticky;top:0;z-index:50;background:color-mix(in srgb, var(--paper) 92%, transparent);backdrop-filter:saturate(140%) blur(8px);border-bottom:1px solid var(--paper-line)}
+  header.site .bar{display:flex;align-items:center;justify-content:space-between;height:78px}
+  nav.primary{display:flex;align-items:center;gap:30px}
+  nav.primary a{font-family:var(--mono);font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-dim);transition:color .15s ease}
+  nav.primary a:hover{color:var(--accent)}
+  .header-cta{display:flex;align-items:center;gap:10px}
+  .nav-toggle{display:none;background:none;border:none;color:var(--ink);padding:8px;cursor:pointer}
+  .nav-toggle svg{width:22px;height:22px}
+
+  @media (max-width:840px){
+    nav.primary{position:fixed;inset:78px 0 0 0;background:var(--paper);flex-direction:column;align-items:stretch;padding:24px;gap:0;transform:translateY(-8px);opacity:0;pointer-events:none;transition:opacity .2s ease, transform .2s ease}
+    nav.primary a{padding:16px 4px;border-bottom:1px solid var(--paper-line);font-size:14px}
+    body.nav-open nav.primary{opacity:1;pointer-events:auto;transform:translateY(0)}
+    .header-cta .btn-ghost{display:none}
+    .nav-toggle{display:inline-flex}
+  }
+
+  /* Hero */
+  .hero{padding:88px 0 60px}
+  .hero .wrap{display:grid;grid-template-columns:1fr .92fr;gap:56px;align-items:center}
+  @media (max-width:980px){ .hero .wrap{grid-template-columns:1fr} .hero{padding:52px 0 40px} }
+
+  .eyebrow{display:flex;align-items:center;gap:10px;color:var(--accent);margin-bottom:24px}
+  .eyebrow .rule{width:28px;height:1.5px;background:var(--accent)}
+  h1{font-size:clamp(2.2rem, 4.6vw, 3.6rem);line-height:1.08;font-weight:700;margin-bottom:22px}
+  h1 em{font-style:italic;color:var(--accent)}
+  .hero p.lead{font-size:18px;color:var(--ink-dim);max-width:44ch;margin-bottom:32px}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:30px}
+  .microcopy{font-family:var(--mono);font-size:12px;letter-spacing:.03em;color:var(--ink-dim);display:flex;align-items:center;gap:8px}
+  .microcopy svg{width:13px;height:13px;color:var(--accent);flex:none}
+
+  /* Product mockup: styled like an index-card dossier, not a glossy app screenshot */
+  .mock-card{background:var(--paper-raised);border:1px solid var(--paper-line);box-shadow:var(--shadow);position:relative}
+  .mock-card::before{content:"";position:absolute;inset:8px;border:1px solid var(--paper-line);pointer-events:none}
+  .mock-top{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--paper-line)}
+  .mock-top .t{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim)}
+  .mock-body{display:grid;grid-template-columns:1fr;gap:0}
+  .mock-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--paper-line)}
+  .mock-col{background:var(--paper-raised);padding:16px}
+  .mock-col h4{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-dim);margin-bottom:12px;font-weight:700}
+  .mock-chip{border:1px solid var(--paper-line);padding:10px;margin-bottom:8px;background:var(--paper)}
+  .mock-chip .t{font-size:13px;font-weight:600;margin-bottom:7px;font-family:var(--sans)}
+  .mock-bar{height:4px;background:var(--paper-line);overflow:hidden}
+  .mock-bar i{display:block;height:100%;background:var(--accent)}
+  .mock-stat{display:flex;align-items:center;gap:14px;padding:16px 20px;border-top:1px solid var(--paper-line)}
+  .mock-stat b{font-family:var(--serif);font-size:20px;font-weight:700;color:var(--accent)}
+  .mock-stat span{font-family:var(--mono);font-size:11px;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.04em}
+  @media (max-width:520px){ .mock-cols{grid-template-columns:1fr} }
+
+  /* Signals strip */
+  .signals{border-top:1px solid var(--paper-line);border-bottom:1px solid var(--paper-line);padding:22px 0}
+  .signals .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
+  .signal{display:flex;align-items:center;gap:9px;color:var(--ink-dim);font-family:var(--mono);font-size:12px;letter-spacing:.02em}
+  .signal svg{width:16px;height:16px;color:var(--accent-2);flex:none}
+
+  /* Section shell */
+  section{padding:96px 0}
+  .head{max-width:600px;margin:0 auto 52px;text-align:center}
+  .head .eyebrow{justify-content:center}
+  .head h2{font-size:clamp(1.7rem,3vw,2.35rem);font-weight:700;margin-bottom:14px}
+  .head p{color:var(--ink-dim);font-size:16.5px}
+
+  /* Tools grid: cards interlock like puzzle joints via peg pseudo-elements */
+  .tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--paper-line);border:1px solid var(--paper-line)}
+  @media (max-width:900px){ .tools-grid{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:600px){ .tools-grid{grid-template-columns:1fr} }
+  .tool{background:var(--paper);padding:34px 30px;position:relative}
+  .tool .num{font-family:var(--mono);font-size:11px;color:var(--ink-dim);letter-spacing:.06em;margin-bottom:16px}
+  .tool .icon{width:40px;height:40px;margin-bottom:18px;color:var(--accent)}
+  .tool .icon svg{width:100%;height:100%}
+  .tool h3{font-size:19px;font-weight:700;margin-bottom:9px;letter-spacing:-.01em}
+  .tool p{color:var(--ink-dim);font-size:14.5px;max-width:34ch}
+  @media (min-width:901px){
+    .tool:not(:nth-child(3n))::after{
+      content:"";position:absolute;top:50%;right:-15px;width:28px;height:28px;
+      border-radius:50%;background:var(--paper);border:2px solid var(--accent-2);
+      transform:translateY(-50%);z-index:2;
+    }
+  }
+
+  /* How it works */
+  .how{background:var(--paper-raised);border-top:1px solid var(--paper-line);border-bottom:1px solid var(--paper-line)}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--paper-line);border:1px solid var(--paper-line)}
+  @media (max-width:860px){ .steps{grid-template-columns:1fr} }
+  .step{background:var(--paper-raised);padding:32px 28px}
+  .step .mono-label{color:var(--accent-2);display:block;margin-bottom:14px}
+  .step h3{font-size:18px;font-weight:700;margin-bottom:10px}
+  .step p{color:var(--ink-dim);font-size:14.5px}
+
+  /* CTA */
+  .cta-card{background:var(--ink);border:1px solid var(--ink);padding:56px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+  @media (max-width:860px){ .cta-card{grid-template-columns:1fr;padding:36px 24px} }
+  .cta-card h2{color:var(--paper);font-size:clamp(1.5rem,2.6vw,2rem);font-weight:700;margin-bottom:14px}
+  .cta-card p{color:color-mix(in srgb, var(--paper) 65%, transparent);font-size:15.5px;max-width:46ch}
+  form.signup{display:flex;gap:10px;flex-wrap:wrap}
+  form.signup input[type=email]{flex:1;min-width:180px;padding:14px 16px;border-radius:3px;border:1.5px solid color-mix(in srgb, var(--paper) 25%, transparent);background:transparent;color:var(--paper);font-family:var(--mono);font-size:14px}
+  form.signup input[type=email]::placeholder{color:color-mix(in srgb, var(--paper) 45%, transparent)}
+  form.signup input[type=email]:focus{outline:2px solid var(--accent)}
+  .form-note{font-family:var(--mono);font-size:11.5px;color:color-mix(in srgb, var(--paper) 55%, transparent);margin-top:14px}
+  .form-success{display:none;align-items:center;gap:9px;color:var(--accent);font-weight:600;font-family:var(--mono);font-size:13px;margin-top:14px}
+  .form-success svg{width:16px;height:16px}
+
+  /* Footer */
+  footer{padding:52px 0 32px;border-top:1px solid var(--paper-line)}
+  .foot-top{display:flex;justify-content:space-between;align-items:flex-start;gap:32px;flex-wrap:wrap;padding-bottom:36px}
+  .foot-links{display:flex;gap:44px;flex-wrap:wrap}
+  .foot-col h5{font-family:var(--mono);color:var(--ink);font-size:11px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:16px}
+  .foot-col ul li{margin-bottom:10px}
+  .foot-col a{font-size:14px;color:var(--ink-dim);transition:color .15s ease}
+  .foot-col a:hover{color:var(--accent)}
+  .foot-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:24px;border-top:1px solid var(--paper-line);font-family:var(--mono);font-size:11.5px;color:var(--ink-dim)}
+  .foot-desc{color:var(--ink-dim);font-size:14px;max-width:32ch;margin-top:14px}
+
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease, transform .5s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){ .reveal{opacity:1;transform:none;transition:none} }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap bar">
+    <a href="#top" class="logo" aria-label="Sales Puzzle home">
+      <svg class="logo-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="2" y="4" width="10" height="16" rx="2.5" fill="var(--accent)"/>
+        <rect x="12.5" y="4" width="9.5" height="16" rx="2.5" fill="none" stroke="var(--accent-2)" stroke-width="1.5"/>
+        <circle cx="12.5" cy="12" r="3.4" fill="var(--accent-2)"/>
+      </svg>
+      Sales<em>Puzzle</em>
+    </a>
+
+    <nav class="primary" id="primary-nav">
+      <a href="#tools">Tools</a>
+      <a href="#how">How it works</a>
+      <a href="#start">Pricing</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="header-cta">
+      <a href="#contact" class="btn btn-ghost">Sign in</a>
+      <a href="#start" class="btn btn-primary">Get started</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg id="iconMenu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <svg id="iconClose" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><line x1="6" y1="6" x2="18" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow mono-label"><span class="rule"></span> Sales software, simplified</div>
+        <h1>Every piece of your sales process, <em>fitted together.</em></h1>
+        <p class="lead">Sales Puzzle brings your pipeline, prospecting, proposals and reporting into one workspace — so your team spends less time switching tools and more time selling.</p>
+        <div class="hero-ctas">
+          <a href="#start" class="btn btn-primary">Start free trial</a>
+          <a href="#tools" class="btn btn-ghost">See the tools</a>
+        </div>
+        <div class="microcopy">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          No credit card required · Cancel anytime
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="mock-card">
+          <div class="mock-top">
+            <span class="t">Pipeline — This week</span>
+            <span class="t">14 open deals</span>
+          </div>
+          <div class="mock-body">
+            <div class="mock-cols">
+              <div class="mock-col">
+                <h4>New</h4>
+                <div class="mock-chip"><div class="t">Harrow &amp; Co.</div><div class="mock-bar"><i style="width:30%"></i></div></div>
+                <div class="mock-chip"><div class="t">Delta Retail</div><div class="mock-bar"><i style="width:15%"></i></div></div>
+              </div>
+              <div class="mock-col">
+                <h4>In progress</h4>
+                <div class="mock-chip"><div class="t">Norrix Ltd</div><div class="mock-bar"><i style="width:60%"></i></div></div>
+                <div class="mock-chip"><div class="t">Fenwick Group</div><div class="mock-bar"><i style="width:45%"></i></div></div>
+              </div>
+              <div class="mock-col">
+                <h4>Won</h4>
+                <div class="mock-chip"><div class="t">Quinby Homes</div><div class="mock-bar"><i style="width:100%"></i></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="mock-stat">
+            <b>+28%</b>
+            <span>Win rate this quarter</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="signals">
+    <div class="wrap">
+      <div class="signal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Live in under 10 minutes</div>
+      <div class="signal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg> Works with your existing stack</div>
+      <div class="signal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Enterprise-grade security</div>
+      <div class="signal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg> Built for growing teams</div>
+    </div>
+  </div>
+
+  <section id="tools">
+    <div class="wrap">
+      <div class="head reveal">
+        <div class="eyebrow mono-label"><span class="rule"></span> The toolkit</div>
+        <h2>Six tools. One workspace.</h2>
+        <p>Everything a sales team needs to find, win and grow customers — without the usual pile of disconnected apps.</p>
+      </div>
+
+      <div class="tools-grid reveal">
+        <div class="tool">
+          <div class="num">01</div>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+          <h3>Pipeline</h3>
+          <p>See every deal, stage and next step on one visual board — from first contact to closed-won.</p>
+        </div>
+        <div class="tool">
+          <div class="num">02</div>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+          <h3>Prospecting</h3>
+          <p>Surface and qualify the right leads automatically, so reps spend time on real conversations.</p>
+        </div>
+        <div class="tool">
+          <div class="num">03</div>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg></div>
+          <h3>Proposals</h3>
+          <p>Send branded quotes and contracts in minutes, and get notified the moment they're opened.</p>
+        </div>
+        <div class="tool">
+          <div class="num">04</div>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7z"/></svg></div>
+          <h3>Automation</h3>
+          <p>Follow-ups, reminders and task hand-offs that run themselves, so nothing slips through.</p>
+        </div>
+        <div class="tool">
+          <div class="num">05</div>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-6 4 3 5-8"/></svg></div>
+          <h3>Analytics</h3>
+          <p>Real-time forecasts and team performance, without waiting on a spreadsheet.</p>
+        </div>
+        <div class="tool">
+          <div class="num">06</div>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v14H8l-4 4z"/></svg></div>
+          <h3>Inbox</h3>
+          <p>Every email, call and note logged against the right deal — no manual data entry.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <div class="wrap">
+      <div class="head reveal">
+        <div class="eyebrow mono-label"><span class="rule"></span> How it works</div>
+        <h2>Three steps to a tidier pipeline</h2>
+        <p>No lengthy onboarding, no migration headaches.</p>
+      </div>
+      <div class="steps reveal">
+        <div class="step">
+          <span class="mono-label">Step 1</span>
+          <h3>Connect</h3>
+          <p>Link your inbox, calendar and existing tools in a couple of clicks.</p>
+        </div>
+        <div class="step">
+          <span class="mono-label">Step 2</span>
+          <h3>Organise</h3>
+          <p>Your deals, contacts and conversations land in one clear pipeline automatically.</p>
+        </div>
+        <div class="step">
+          <span class="mono-label">Step 3</span>
+          <h3>Close</h3>
+          <p>Automations chase the busywork while your team focuses on the conversations that matter.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="start">
+    <div class="wrap">
+      <div class="cta-card reveal">
+        <div>
+          <h2>Ready to put the pieces together?</h2>
+          <p>Start free for 14 days. No credit card, no setup calls, no commitment.</p>
+        </div>
+        <div>
+          <form class="signup" id="signupForm">
+            <label for="email" class="visually-hidden">Work email</label>
+            <input type="email" id="email" name="email" placeholder="you@company.com" required />
+            <button type="submit" class="btn btn-on-dark">Start trial</button>
+          </form>
+          <p class="form-note">By signing up you agree to our Terms and Privacy Policy.</p>
+          <p class="form-success" id="formSuccess">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Thanks — we'll be in touch shortly.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a href="#top" class="logo">
+          <svg class="logo-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="2" y="4" width="10" height="16" rx="2.5" fill="var(--accent)"/>
+            <rect x="12.5" y="4" width="9.5" height="16" rx="2.5" fill="none" stroke="var(--accent-2)" stroke-width="1.5"/>
+            <circle cx="12.5" cy="12" r="3.4" fill="var(--accent-2)"/>
+          </svg>
+          Sales<em>Puzzle</em>
+        </a>
+        <p class="foot-desc">The sales toolkit that fits together — pipeline, prospecting, proposals and reporting in one workspace.</p>
+      </div>
+      <div class="foot-links">
+        <div class="foot-col">
+          <h5>Product</h5>
+          <ul>
+            <li><a href="#tools">Tools</a></li>
+            <li><a href="#how">How it works</a></li>
+            <li><a href="#start">Pricing</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#contact">Support</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h5>Legal</h5>
+          <ul>
+            <li><a href="#contact">Privacy</a></li>
+            <li><a href="#contact">Terms</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> Sales Puzzle. All rights reserved.</span>
+      <span>Made for sales teams who'd rather sell than switch tabs.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Mobile nav
+  var navToggle = document.getElementById('navToggle');
+  var iconMenu = document.getElementById('iconMenu');
+  var iconClose = document.getElementById('iconClose');
+  navToggle.addEventListener('click', function () {
+    var open = document.body.classList.toggle('nav-open');
+    navToggle.setAttribute('aria-expanded', open);
+    iconMenu.style.display = open ? 'none' : 'block';
+    iconClose.style.display = open ? 'block' : 'none';
+  });
+  document.querySelectorAll('#primary-nav a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      document.body.classList.remove('nav-open');
+      navToggle.setAttribute('aria-expanded', false);
+      iconMenu.style.display = 'block';
+      iconClose.style.display = 'none';
+    });
+  });
+
+  // Scroll reveal
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  // Signup form: front-end only placeholder — wire to your ESP/CRM endpoint before launch.
+  var form = document.getElementById('signupForm');
+  var success = document.getElementById('formSuccess');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    success.style.display = 'flex';
+    form.reset();
+  });
+</script>
+</body>
+</html>
